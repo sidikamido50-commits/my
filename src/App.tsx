@@ -30,22 +30,24 @@ import {
   Lock,
   Cookie,
   FileText,
-  AlertCircle
+  Clock,
+  Layers,
+  Cpu,
+  Award,
+  Users,
+  Smile
 } from 'lucide-react';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeHeroTab, setActiveHeroTab] = useState('institucionais');
   const [activePortfolioFilter, setActivePortfolioFilter] = useState('todos');
   const [selectedProject, setSelectedProject] = useState<any | null>(null);
-
-  // Cookie Consent Banner state
-  const [cookieConsent, setCookieConsent] = useState<'pending' | 'accepted' | 'declined'>('pending');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Legal Modals state
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | 'cookies' | null>(null);
 
-  // Loading animation state for form/calc
+  // Loading state
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Calculator state
@@ -69,7 +71,6 @@ export default function App() {
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  // Pricing calculation logic
   const basePrices: Record<string, number> = {
     institucional: 3500,
     ecommerce: 7500,
@@ -184,21 +185,43 @@ export default function App() {
     ? portfolioItems 
     : portfolioItems.filter(item => item.category === activePortfolioFilter);
 
+  const faqs = [
+    {
+      q: 'Quanto tempo demoram a entregar um site?',
+      a: 'O prazo varia conforme o projeto: Landing pages levam 3 a 5 dias úteis, sites institucionais de 5 a 8 dias úteis, e lojas online completas de 7 a 12 dias úteis após a entrega do briefing.'
+    },
+    {
+      q: 'O domínio e o alojamento (hospedagem) estão incluídos?',
+      a: 'Sim! Todos os nossos planos incluem domínio (.co.mz ou .com) e alojamento web de alta performance totalmente gratuitos durante o primeiro ano.'
+    },
+    {
+      q: 'Como funcionam os pagamentos em Moçambique?',
+      a: 'Aceitamos pagamentos via M-Pesa, E-Mola, transferência bancária (BCI, Millennium Bim, Standard Bank) e outras modalidades acordadas com os nossos gestores.'
+    },
+    {
+      q: 'O site será adaptado para telemóveis e tablets?',
+      a: 'Absolutamente. Todos os nossos projetos são desenvolvidos com metodologia Mobile-First, garantindo um visual perfeito e navegação fluida em qualquer dispositivo.'
+    },
+    {
+      q: 'Terei suporte técnico após o site ficar pronto?',
+      a: 'Sim, oferecemos suporte técnico dedicado contínuo e garantimos que a sua equipa saiba gerir o site ou a loja online com total autonomia.'
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-[#070e1b] text-slate-100 selection:bg-blue-600 selection:text-white font-sans antialiased overflow-x-hidden">
+    <div className="min-h-screen bg-[#030712] text-slate-100 selection:bg-blue-600 selection:text-white font-sans antialiased overflow-x-hidden">
       
-      {/* HEADER / TOP BAR */}
+      {/* ELITE EDITORIAL TOP BAR */}
       <motion.header 
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        className="sticky top-0 z-50 bg-[#070e1b]/80 backdrop-blur-2xl border-b border-slate-800/80"
+        transition={{ duration: 0.4 }}
+        className="sticky top-0 z-50 bg-[#030712]/85 backdrop-blur-2xl border-b border-white/[0.08]"
       >
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
           
-          {/* Brand Logo */}
           <a href="#" className="flex items-center gap-3 text-lg font-bold tracking-tight whitespace-nowrap shrink-0 group">
-            <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform flex items-center justify-center p-0.5">
+            <div className="w-9 h-9 rounded-xl overflow-hidden bg-white shadow-md flex items-center justify-center p-0.5 group-hover:scale-105 transition-transform">
               <img 
                 src="/assets/aistudio/WhatsApp_Image_2026-12-20_at_16.01.58_9c143664.jpeg" 
                 alt="Platform Digital Logo" 
@@ -212,28 +235,29 @@ export default function App() {
             </div>
           </a>
 
-          {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <a href="#inicio" className="hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Início</a>
-            <a href="#servicos" className="hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Nossos Sites</a>
-            <a href="#como-funciona" className="hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Como Funciona</a>
-            <a href="#servicos" className="hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Serviços</a>
-            <a href="#portfolio" className="hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Portfólio</a>
-            <a href="#precos" className="hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Preços</a>
-            <a href="#contacto" className="hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Contato</a>
+          <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-400">
+            <a href="#sobre" className="hover:text-white transition-colors whitespace-nowrap shrink-0">Sobre Nós</a>
+            <a href="#servicos" className="hover:text-white transition-colors whitespace-nowrap shrink-0">Serviços</a>
+            <a href="#processo" className="hover:text-white transition-colors whitespace-nowrap shrink-0">Como Trabalhamos</a>
+            <a href="#portfolio" className="hover:text-white transition-colors whitespace-nowrap shrink-0">Portfólio</a>
+            <a href="#calculadora" className="hover:text-white transition-colors whitespace-nowrap shrink-0">Calculadora</a>
+            <a href="#precos" className="hover:text-white transition-colors whitespace-nowrap shrink-0">Investimento</a>
+            <a href="#faq" className="hover:text-white transition-colors whitespace-nowrap shrink-0">FAQ</a>
+            <a href="#contacto" className="hover:text-white transition-colors whitespace-nowrap shrink-0">Contacto</a>
           </nav>
 
-          {/* Primary CTA */}
           <div className="flex items-center gap-4 shrink-0">
-            <a 
+            <motion.a 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20gostaria%20de%20falar%20com%20um%20especialista." 
               target="_blank" 
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#0070F3] hover:bg-blue-600 rounded-xl transition-all shadow-lg shadow-blue-600/30 hover:scale-105 whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-all shadow-lg shadow-blue-600/30 whitespace-nowrap shrink-0"
             >
-              <span>Falar com Especialista</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+              <span>Falar no WhatsApp</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </motion.a>
 
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -246,436 +270,432 @@ export default function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#0a1428]/95 backdrop-blur-2xl border-b border-slate-800 px-6 py-6 space-y-4 shadow-2xl">
-            <a href="#inicio" onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-blue-400 py-2 border-b border-slate-800">Início</a>
-            <a href="#servicos" onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-blue-400 py-2 border-b border-slate-800">Nossos Sites</a>
-            <a href="#como-funciona" onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-blue-400 py-2 border-b border-slate-800">Como Funciona</a>
-            <a href="#servicos" onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-blue-400 py-2 border-b border-slate-800">Serviços</a>
-            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-blue-400 py-2 border-b border-slate-800">Portfólio</a>
-            <a href="#precos" onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-blue-400 py-2 border-b border-slate-800">Preços</a>
-            <a href="#contacto" onClick={() => setMobileMenuOpen(false)} className="block text-base font-medium text-slate-200 hover:text-blue-400 py-2">Contato</a>
+          <div className="lg:hidden bg-[#030712] border-b border-white/[0.08] px-6 py-6 space-y-4">
+            <a href="#sobre" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2 border-b border-white/[0.05]">Sobre Nós</a>
+            <a href="#servicos" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2 border-b border-white/[0.05]">Serviços</a>
+            <a href="#processo" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2 border-b border-white/[0.05]">Como Trabalhamos</a>
+            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2 border-b border-white/[0.05]">Portfólio</a>
+            <a href="#calculadora" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2 border-b border-white/[0.05]">Calculadora</a>
+            <a href="#precos" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2 border-b border-white/[0.05]">Investimento</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2 border-b border-white/[0.05]">FAQ</a>
+            <a href="#contacto" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-slate-300 hover:text-white py-2">Contacto</a>
           </div>
         )}
       </motion.header>
 
-      {/* HERO SECTION WITH GLASSMORPHISM & FRAMER MOTION */}
-      <section id="inicio" className="relative pt-20 pb-32 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#0f2042] via-[#070e1b] to-[#070e1b]">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+      {/* EDITORIAL HERO SECTION */}
+      <section className="relative pt-28 pb-36 max-w-7xl mx-auto px-6 overflow-hidden">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-600/10 rounded-full blur-[150px] pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-4xl space-y-8 relative z-10">
           
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-blue-400 bg-blue-500/10 px-4 py-2 rounded-full border border-blue-500/20 backdrop-blur-md"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+            <span>Agência Digital Líder em Moçambique</span>
+          </motion.div>
+
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08]"
+          >
+            Engenharia web de alto impacto para marcas ambiciosas.
+          </motion.h1>
+
+          <motion.p 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="text-lg sm:text-xl text-slate-400 font-normal leading-relaxed max-w-2xl"
+          >
+            Desenhamos e desenvolvemos sites institucionais, lojas online e sistemas web sob medida, otimizados para conversão e performance em todo o território nacional.
+          </motion.p>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="flex flex-wrap items-center gap-4 pt-4"
+          >
+            <motion.a 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20quero%20começar%20meu%20projeto."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 bg-white text-slate-950 font-semibold rounded-2xl hover:bg-slate-200 transition-all flex items-center gap-2.5 text-sm shadow-2xl"
+            >
+              <span>Iniciar Projeto no WhatsApp</span>
+              <ArrowRight className="w-4 h-4" />
+            </motion.a>
+
+            <motion.a 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              href="#calculadora"
+              className="px-8 py-4 bg-white/[0.03] hover:bg-white/[0.08] text-white font-semibold rounded-2xl border border-white/10 backdrop-blur-xl transition-all text-sm"
+            >
+              Simular Orçamento
+            </motion.a>
+          </motion.div>
+
+        </div>
+
+        {/* Hero Editorial Showcase Grid */}
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mt-24 grid md:grid-cols-3 gap-6 relative z-10"
+        >
+          <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-blue-500/40 transition-all hover:-translate-y-1 space-y-3 backdrop-blur-xl shadow-xl">
+            <div className="text-3xl font-bold text-white tabular-nums">500+</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-blue-400">Projetos Entregues</div>
+            <p className="text-sm text-slate-400 pt-1">Presença digital consolidada em Maputo, Beira, Nampula e todo o país.</p>
+          </div>
+          <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-blue-500/40 transition-all hover:-translate-y-1 space-y-3 backdrop-blur-xl shadow-xl">
+            <div className="text-3xl font-bold text-white tabular-nums">98%</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-blue-400">Satisfação de Clientes</div>
+            <p className="text-sm text-slate-400 pt-1">Suporte técnico contínuo e acompanhamento dedicado por gestores regionais.</p>
+          </div>
+          <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-blue-500/40 transition-all hover:-translate-y-1 space-y-3 backdrop-blur-xl shadow-xl">
+            <div className="text-3xl font-bold text-white tabular-nums">1 Seg.</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-blue-400">Velocidade de Carregamento</div>
+            <p className="text-sm text-slate-400 pt-1">Otimização rigorosa para dispositivos móveis e conexões locais.</p>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ABOUT US / QUEM SOMOS SECTION (NEW FOR HUMAN TOUCH) */}
+      <section id="sobre" className="py-28 bg-[#050b14] border-t border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            {/* Left Column */}
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="lg:col-span-6 space-y-8"
+              className="lg:col-span-6 space-y-6"
             >
-              
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-semibold tracking-wide backdrop-blur-xl">
-                <span className="text-blue-400 font-mono">—</span>
-                <span>Soluções Web de Alta Performance</span>
-                <span className="text-blue-400 font-mono">—</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]" style={{ textWrap: 'balance' }}>
-                Seu Negócio Online com um <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500">Site Profissional</span>
-              </h1>
-
-              <p className="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
-                Criamos e vendemos sites sob medida, rápidos, otimizados para o Google e prontos para converter visitantes em clientes.
+              <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">Quem Somos · Platform Digital</span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+                Especialistas apaixonados por transformar negócios em Moçambique através da tecnologia.
+              </h2>
+              <p className="text-slate-300 text-base leading-relaxed">
+                Fundada com a missão de elevar o padrão da presença digital no país, a <strong>Platform Digital (Ponto Digital)</strong> combina design sofisticado, alta performance e foco intransigente em resultados comerciais.
+              </p>
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Contamos com equipas locais em <strong>Beira</strong> (Centro & Norte) e <strong>Maputo/Matola</strong> (Sul), garantindo proximidade, agilidade e total segurança em cada entrega.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a 
-                  href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20quero%20escolher%20meu%20site!"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-8 py-4 bg-[#0070F3] hover:bg-blue-600 text-white rounded-2xl font-bold shadow-2xl shadow-blue-600/40 hover:scale-105 transition-all flex items-center gap-2 text-base"
-                >
-                  <span>Escolher Meu Site</span>
-                  <ArrowRight className="w-5 h-5" />
-                </a>
-
-                <a 
-                  href="#portfolio"
-                  className="px-8 py-4 bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700/80 rounded-2xl font-semibold backdrop-blur-2xl transition-all hover:scale-105 text-base shadow-xl"
-                >
-                  Ver Modelos & Portfólio
-                </a>
+              <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+                  <ShieldCheck className="w-6 h-6 text-emerald-400 shrink-0" />
+                  <div>
+                    <div className="text-xs font-bold text-white">Garantia de Qualidade</div>
+                    <div className="text-[11px] text-slate-400">100% Satisfação Comprovada</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+                  <Zap className="w-6 h-6 text-blue-400 shrink-0" />
+                  <div>
+                    <div className="text-xs font-bold text-white">Entrega Rápida</div>
+                    <div className="text-[11px] text-slate-400">A partir de 3 dias úteis</div>
+                  </div>
+                </div>
               </div>
-
             </motion.div>
 
-            {/* Right Column: 3D Mockup with Glassmorphism & Hover States */}
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
               className="lg:col-span-6 relative"
             >
-              <div className="relative mx-auto max-w-xl lg:max-w-none">
-                
-                {/* Floating Metric Card 1 */}
-                <motion.div 
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                  className="absolute -top-6 -left-4 sm:left-4 z-20 bg-slate-900/80 backdrop-blur-2xl border border-slate-700/80 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3.5"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold text-sm shadow-inner">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
+              <div className="rounded-3xl overflow-hidden border border-white/[0.08] shadow-2xl relative bg-slate-900">
+                <img 
+                  src="/src/assets/images/agency_hero_workspace_1797772127203.jpg" 
+                  alt="Platform Digital Team Workspace"
+                  className="w-full h-[400px] object-cover object-center"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050b14] via-transparent to-transparent opacity-80"></div>
+                <div className="absolute bottom-6 left-6 right-6 p-6 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-white/[0.1] flex items-center justify-between">
                   <div>
-                    <div className="text-xs text-slate-400 font-medium">Taxa de Conversão</div>
-                    <div className="text-sm font-extrabold text-white">+150% Conversão</div>
+                    <div className="text-sm font-bold text-white">Liderança Nacional</div>
+                    <div className="text-xs text-slate-400">Sidiq Amido & Ribeiro Seguro</div>
                   </div>
-                </motion.div>
-
-                {/* Floating Metric Card 2 */}
-                <motion.div 
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-                  className="absolute top-1/3 -right-4 sm:-right-8 z-20 bg-slate-900/80 backdrop-blur-2xl border border-slate-700/80 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3.5"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm shadow-inner">
-                    <Zap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400 font-medium">Google Lighthouse</div>
-                    <div className="text-sm font-extrabold text-emerald-400">Velocidade 98/100</div>
-                  </div>
-                </motion.div>
-
-                {/* Laptop Mockup Image with Glass Wrapper */}
-                <div className="rounded-3xl overflow-hidden border border-slate-700/80 bg-slate-900/80 backdrop-blur-2xl shadow-2xl relative group hover:border-blue-500/50 transition-all duration-500">
-                  <img 
-                    src="/src/assets/images/portfolio_institutional_mockup_1797772125819.jpg" 
-                    alt="Platform Digital Preview"
-                    className="w-full h-[380px] sm:h-[440px] object-cover transform group-hover:scale-105 transition duration-700"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070e1b] via-transparent to-transparent opacity-80"></div>
+                  <span className="text-xs bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full font-semibold">Moçambique</span>
                 </div>
-
-                {/* Trusted Companies Sub-banner with Glassmorphism */}
-                <div className="mt-6 bg-slate-900/70 backdrop-blur-2xl border border-slate-800/80 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
-                  <span className="text-xs font-semibold text-slate-400 whitespace-nowrap">Confiável por mais de 500 empresas</span>
-                  <div className="flex items-center gap-6 opacity-75 text-xs font-bold tracking-wider text-slate-300">
-                    <span>Google</span>
-                    <span>Slack</span>
-                    <span>stripe</span>
-                    <span>WOOCOMMERCE</span>
-                  </div>
-                </div>
-
               </div>
             </motion.div>
 
           </div>
-
-          {/* Interactive Feature Selector Cards Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20">
-            {[
-              { id: 'institucionais', title: 'Sites Institucionais', desc: 'Empresas & Negócios', icon: Globe },
-              { id: 'ecommerce', title: 'Lojas Virtuais / E-Commerce', desc: 'Venda de Produtos', icon: ShoppingBag },
-              { id: 'landing', title: 'Landing Pages', desc: 'Campanhas & Vendas', icon: Layout },
-              { id: 'suporte', title: 'Suporte & Hospedagem', desc: 'Segurança 24/7', icon: Server }
-            ].map(item => {
-              const Icon = item.icon;
-              const isActive = activeHeroTab === item.id;
-              return (
-                <div 
-                  key={item.id}
-                  onClick={() => setActiveHeroTab(item.id)}
-                  className={`p-6 rounded-2xl border transition-all cursor-pointer flex items-center gap-4 backdrop-blur-xl group hover:scale-[1.02] ${
-                    isActive
-                      ? 'bg-[#0f1f3d]/90 border-blue-500 shadow-2xl shadow-blue-500/20 ring-2 ring-blue-500/30'
-                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
-                  }`}
-                >
-                  <div className="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-white text-sm">{item.title}</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Stats Bar with Glassmorphism */}
-          <div className="mt-8 bg-slate-900/70 backdrop-blur-2xl border border-slate-800/80 rounded-2xl p-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 items-center shadow-2xl">
-            <div className="text-center sm:text-left">
-              <div className="text-3xl lg:text-4xl font-black text-white tabular-nums">500+</div>
-              <div className="text-xs text-slate-400 mt-1 font-medium">Sites Entregues</div>
-            </div>
-            <div className="text-center sm:text-left">
-              <div className="text-3xl lg:text-4xl font-black text-white tabular-nums">98%</div>
-              <div className="text-xs text-slate-400 mt-1 font-medium">Satisfação de Clientes</div>
-            </div>
-            <div className="text-center sm:text-left">
-              <div className="text-3xl lg:text-4xl font-black text-white tabular-nums">24/7</div>
-              <div className="text-xs text-slate-400 mt-1 font-medium">Suporte Dedicado</div>
-            </div>
-            <div className="text-center sm:text-right">
-              <a 
-                href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20quero%20solicitar%20um%20orçamento%20grátis!"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow-xl shadow-blue-600/30 transition-all hover:scale-105"
-              >
-                <span>Solicitar Orçamento Grátis</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-8 text-center">
-            <p className="text-xs text-slate-500 font-medium tracking-wider">
-              Moderno <span className="text-blue-500 mx-2">·</span> Rápido <span className="text-blue-500 mx-2">·</span> Seguro <span className="text-blue-500 mx-2">·</span> Otimizado para SEO <span className="text-blue-500 mx-2">·</span> Design Responsivo
-            </p>
-          </div>
-
         </div>
       </section>
 
-      {/* SERVICES SECTION WITH BENTO GRID & NEGATIVE SPACE */}
-      <section id="servicos" className="py-28 max-w-7xl mx-auto px-6 border-t border-slate-800/80">
-        <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-          <div className="text-blue-400 text-xs font-bold uppercase tracking-widest">Especialidades & Soluções</div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white" style={{ textWrap: 'balance' }}>
-            Tudo o que a sua empresa precisa para dominar a internet
+      {/* EDITORIAL SERVICES INDEX */}
+      <section id="servicos" className="py-28 max-w-7xl mx-auto px-6 border-t border-white/[0.08]">
+        <motion.div 
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-xl mb-20 space-y-3"
+        >
+          <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">Serviços Especializados</span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Soluções digitais estruturadas para o seu crescimento.
           </h2>
-          <p className="text-slate-400 text-base lg:text-lg">
-            Soluções completas com domínio, alojamento, e-mails profissionais e otimização para motores de busca incluídos.
-          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { index: '01', title: 'Sites Institucionais', price: '3.500 MZN', desc: 'Páginas corporativas de alta performance para apresentar a sua empresa e equipa com máxima credibilidade.' },
+            { index: '02', title: 'Lojas Online (E-commerce)', price: '7.500 MZN', desc: 'Plataformas de venda robustas com gestão de stock, carrinho otimizado e pagamentos locais.' },
+            { index: '03', title: 'Landing Pages de Conversão', price: '2.500 MZN', desc: 'Páginas focadas em campanhas de tráfego pago (Meta Ads / Google) para captação direta de leads.' }
+          ].map((service, idx) => (
+            <motion.div 
+              key={service.index}
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: idx * 0.15 }}
+              className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between space-y-12 shadow-2xl hover:-translate-y-2"
+            >
+              <div className="space-y-6">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                  <span>{service.index}</span>
+                  <span className="text-blue-400 font-bold">{service.price}</span>
+                </div>
+                <h3 className="text-xl font-bold text-white">{service.title}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">{service.desc}</p>
+              </div>
+              <a 
+                href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20gostaria%20de%20saber%20mais%20sobre%20o%20serviço%20de%20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white hover:text-blue-400 transition-colors group"
+              >
+                <span>Solicitar Proposta</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </motion.div>
+          ))}
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          
-          <div className="bg-slate-900/60 backdrop-blur-2xl border border-slate-800 p-8 rounded-3xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between group shadow-xl hover:-translate-y-1">
-            <div>
-              <div className="w-14 h-14 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors shadow-inner">
-                <Globe className="w-7 h-7" />
-              </div>
-              <div className="text-xs font-bold text-blue-400 mb-1.5">01. Institucional</div>
-              <h3 className="text-2xl font-bold text-white mb-3">Sites Institucionais</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-8">
-                Páginas profissionais completas para apresentar a sua empresa, equipa, serviços e portfólio com foco absoluto em gerar contactos e confiança.
-              </p>
-            </div>
-            <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-400">A partir de</span>
-              <span className="text-xl font-extrabold text-blue-400">3.500 MZN</span>
-            </div>
+      {/* HOW WE WORK / PROCESS SECTION */}
+      <section id="processo" className="py-28 bg-[#050b14] border-y border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div 
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-xl mb-20 space-y-3"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">Metodologia Comprovada</span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Como transformamos a sua ideia num site de sucesso.
+            </h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { step: '01', title: 'Briefing & Alinhamento', desc: 'Reunião inicial ou via WhatsApp para entender o seu negócio, objetivos e identidade visual.' },
+              { step: '02', title: 'Design & Desenvolvimento', desc: 'Criamos a estrutura profissional com foco em velocidade, design responsivo e conversão.' },
+              { step: '03', title: 'Revisão & Ajustes', desc: 'Apresentamos o protótipo funcional para recolher o seu feedback e afinar todos os detalhes.' },
+              { step: '04', title: 'Lançamento & Suporte', desc: 'Publicamos o seu site com domínio e alojamento activos, e ensinamos a sua equipa a gerir.' }
+            ].map((p, idx) => (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.12 }}
+                className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-blue-500/40 transition-all hover:-translate-y-1 space-y-4 relative shadow-xl"
+              >
+                <div className="text-3xl font-black font-mono text-blue-500/40">{p.step}</div>
+                <h3 className="text-lg font-bold text-white">{p.title}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{p.desc}</p>
+              </motion.div>
+            ))}
           </div>
-
-          <div className="bg-slate-900/60 backdrop-blur-2xl border border-slate-800 p-8 rounded-3xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between group shadow-xl hover:-translate-y-1">
-            <div>
-              <div className="w-14 h-14 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors shadow-inner">
-                <ShoppingBag className="w-7 h-7" />
-              </div>
-              <div className="text-xs font-bold text-blue-400 mb-1.5">02. E-Commerce</div>
-              <h3 className="text-2xl font-bold text-white mb-3">Lojas Online</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-8">
-                Soluções de comércio eletrónico seguras e fáceis de gerir para vender os seus produtos diretamente na internet com pagamentos integrados.
-              </p>
-            </div>
-            <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-400">A partir de</span>
-              <span className="text-xl font-extrabold text-blue-400">7.500 MZN</span>
-            </div>
-          </div>
-
-          <div className="bg-slate-900/60 backdrop-blur-2xl border border-slate-800 p-8 rounded-3xl hover:border-blue-500/50 transition-all duration-300 flex flex-col justify-between group shadow-xl hover:-translate-y-1">
-            <div>
-              <div className="w-14 h-14 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors shadow-inner">
-                <Layout className="w-7 h-7" />
-              </div>
-              <div className="text-xs font-bold text-blue-400 mb-1.5">03. Alta Conversão</div>
-              <h3 className="text-2xl font-bold text-white mb-3">Landing Pages</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-8">
-                Páginas de venda altamente otimizadas para campanhas de marketing (Facebook Ads, Instagram, Google) com foco total em conversão e leads.
-              </p>
-            </div>
-            <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-400">A partir de</span>
-              <span className="text-xl font-extrabold text-blue-400">2.500 MZN</span>
-            </div>
-          </div>
-
         </div>
       </section>
 
       {/* PORTFOLIO SECTION */}
-      <section id="portfolio" className="py-28 bg-[#0a1428]/80 backdrop-blur-xl border-y border-slate-800">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div>
-              <div className="text-blue-400 text-xs font-bold uppercase tracking-widest">Trabalhos Recentes</div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mt-2">
-                Portfólio de Projetos de Sucesso
-              </h2>
-            </div>
+      <section id="portfolio" className="py-28 max-w-7xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="space-y-3"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">Trabalhos Selecionados</span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Portfólio de Projetos
+            </h2>
+          </motion.div>
 
-            <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800 shadow-inner">
-              {[
-                { id: 'todos', label: 'Todos' },
-                { id: 'institucional', label: 'Institucional' },
-                { id: 'ecommerce', label: 'Lojas Online' },
-                { id: 'landing', label: 'Landing Pages' }
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActivePortfolioFilter(tab.id)}
-                  className={`px-5 py-2.5 text-xs font-semibold rounded-xl transition-all ${
-                    activePortfolioFilter === tab.id
-                      ? 'bg-blue-600 text-white shadow-lg'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {filteredPortfolio.map(project => (
-              <div 
-                key={project.id}
-                onClick={() => setSelectedProject(project)}
-                className="bg-slate-900/80 backdrop-blur-2xl rounded-3xl overflow-hidden border border-slate-800 hover:border-blue-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between shadow-2xl hover:-translate-y-1"
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-wrap items-center gap-1.5 bg-white/[0.03] p-1.5 rounded-xl border border-white/[0.06]"
+          >
+            {[
+              { id: 'todos', label: 'Todos' },
+              { id: 'institucional', label: 'Institucional' },
+              { id: 'ecommerce', label: 'Lojas Online' },
+              { id: 'landing', label: 'Landing Pages' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActivePortfolioFilter(tab.id)}
+                className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
+                  activePortfolioFilter === tab.id
+                    ? 'bg-white text-slate-950 shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
               >
-                <div className="relative overflow-hidden aspect-video bg-slate-950">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl border border-slate-700">
-                    {project.categoryName}
-                  </div>
-                  <div className="absolute bottom-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-1.5">
-                    <TrendingUp className="w-3.5 h-3.5" />
-                    <span>{project.results}</span>
-                  </div>
+                {tab.label}
+              </button>
+            ))}
+          </motion.div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {filteredPortfolio.map((project, idx) => (
+            <motion.div 
+              key={project.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: idx * 0.15 }}
+              onClick={() => setSelectedProject(project)}
+              className="rounded-3xl overflow-hidden bg-white/[0.02] border border-white/[0.06] hover:border-blue-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between shadow-2xl hover:-translate-y-2"
+            >
+              <div className="relative overflow-hidden aspect-video bg-slate-950">
+                <img 
+                  src={project.image} 
+                  alt={project.title}
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition duration-700"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-lg border border-slate-800">
+                  {project.categoryName}
                 </div>
-
-                <div className="p-8 space-y-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="text-xs text-slate-400 font-medium mb-1.5">Cliente: {project.client}</div>
-                    <h3 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-slate-400 text-sm mt-3 leading-relaxed line-clamp-2">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag, idx) => (
-                        <span key={idx} className="text-xs bg-slate-800/80 text-slate-300 px-3 py-1 rounded-lg font-medium">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="text-blue-400 text-xs font-bold flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform">
-                      Ver Detalhes <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
+                <div className="absolute bottom-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-lg shadow-lg flex items-center gap-1.5">
+                  <TrendingUp className="w-3.5 h-3.5" />
+                  <span>{project.results}</span>
                 </div>
               </div>
-            ))}
-          </div>
 
+              <div className="p-8 space-y-4">
+                <div className="text-xs text-slate-500 font-mono">Cliente: {project.client}</div>
+                <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-slate-400 text-sm line-clamp-2 leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      {/* INTERACTIVE PRICING CALCULATOR SECTION */}
-      <section id="calculadora" className="py-28 max-w-7xl mx-auto px-6">
-        <div className="bg-gradient-to-br from-[#0A2540] via-[#0f345c] to-[#0A2540] text-white rounded-3xl p-8 lg:p-16 shadow-2xl relative overflow-hidden border border-blue-900/50 backdrop-blur-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-          
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
+      {/* PRICING CALCULATOR SECTION */}
+      <section id="calculadora" className="py-28 bg-[#050b14] border-y border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#080f1e] rounded-3xl p-8 lg:p-16 border border-white/[0.08] shadow-2xl grid lg:grid-cols-12 gap-12 items-center"
+          >
             
             <div className="lg:col-span-7 space-y-8">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold">
-                <Calculator className="w-3.5 h-3.5" />
-                <span>Simulador Instantâneo</span>
+              <div className="space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">Simulador de Investimento</span>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                  Calcule o orçamento do seu site em tempo real
+                </h2>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-                Calcule o investimento para o seu site
-              </h2>
-              <p className="text-slate-300 text-base leading-relaxed">
-                Selecione o tipo de projeto e os recursos desejados para obter uma estimativa imediata em Meticais (MZN) e avance direto pelo WhatsApp.
-              </p>
 
-              <div className="space-y-4 pt-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-blue-300">1. Escolha o Tipo de Projeto</label>
-                <div className="grid sm:grid-cols-2 gap-3.5">
+              <div className="space-y-4">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-400">1. Tipo de Projeto</label>
+                <div className="grid sm:grid-cols-2 gap-3">
                   {[
                     { id: 'institucional', name: 'Site Institucional', price: '3.500 MZN' },
                     { id: 'ecommerce', name: 'Loja Online', price: '7.500 MZN' },
                     { id: 'landing', name: 'Landing Page', price: '2.500 MZN' },
-                    { id: 'sistema', name: 'Sistema Web Custom', price: '12.000+ MZN' }
+                    { id: 'sistema', name: 'Sistema Web', price: '12.000+ MZN' }
                   ].map(item => (
                     <button
                       key={item.id}
                       onClick={() => setCalcType(item.id)}
-                      className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between hover:scale-[1.02] ${
+                      className={`p-4 rounded-xl border text-left transition-all flex items-center justify-between hover:scale-[1.02] ${
                         calcType === item.id
-                          ? 'bg-blue-600 border-blue-500 text-white shadow-xl'
-                          : 'bg-white/5 border-white/10 text-slate-200 hover:bg-white/10'
+                          ? 'bg-white text-slate-950 font-bold border-white shadow-lg'
+                          : 'bg-white/[0.02] border-white/[0.08] text-slate-300 hover:bg-white/[0.05]'
                       }`}
                     >
-                      <span className="font-semibold text-sm">{item.name}</span>
-                      <span className="text-xs opacity-90 font-mono">{item.price}</span>
+                      <span className="text-sm">{item.name}</span>
+                      <span className="text-xs font-mono">{item.price}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 pt-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-blue-300">2. Recursos Opcionais</label>
-                <div className="grid sm:grid-cols-2 gap-3.5">
+              <div className="space-y-4">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-400">2. Recursos Opcionais</label>
+                <div className="grid sm:grid-cols-2 gap-3">
                   {[
                     { key: 'seo', label: 'SEO Avançado (+1.000 MZN)' },
-                    { key: 'admin', label: 'Painel Administrativo (+1.500 MZN)' },
-                    { key: 'payments', label: 'Integração M-Pesa/Pagamentos (+2.000 MZN)' },
-                    { key: 'branding', label: 'Identidade Visual / Logo (+1.500 MZN)' }
+                    { key: 'admin', label: 'Painel Admin (+1.500 MZN)' },
+                    { key: 'payments', label: 'Pagamentos (+2.000 MZN)' },
+                    { key: 'branding', label: 'Identidade Visual (+1.500 MZN)' }
                   ].map(extra => (
                     <label 
                       key={extra.key}
-                      className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-center gap-3.5 hover:scale-[1.02] ${
+                      className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-center gap-3 hover:scale-[1.02] ${
                         (calcExtras as any)[extra.key]
-                          ? 'bg-blue-500/20 border-blue-400 text-white'
-                          : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                          ? 'bg-blue-600/20 border-blue-500 text-white'
+                          : 'bg-white/[0.02] border-white/[0.08] text-slate-300 hover:bg-white/[0.05]'
                       }`}
                     >
                       <input 
                         type="checkbox"
                         checked={(calcExtras as any)[extra.key]}
                         onChange={(e) => setCalcExtras({...calcExtras, [extra.key]: e.target.checked})}
-                        className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-600 bg-slate-800"
+                        className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-700 bg-slate-900"
                       />
                       <span className="text-xs font-medium">{extra.label}</span>
                     </label>
                   ))}
                 </div>
               </div>
-
             </div>
 
-            <div className="lg:col-span-5 bg-slate-900/80 backdrop-blur-2xl p-8 lg:p-10 rounded-3xl border border-white/10 flex flex-col justify-between space-y-8 shadow-2xl">
+            <div className="lg:col-span-5 bg-white/[0.03] p-8 lg:p-10 rounded-3xl border border-white/[0.08] flex flex-col justify-between space-y-8 shadow-xl">
               <div className="space-y-6">
-                <h3 className="text-xl font-bold text-white border-b border-white/10 pb-4">Resumo do Orçamento</h3>
+                <h3 className="text-lg font-bold text-white border-b border-white/[0.08] pb-4">Resumo do Investimento</h3>
                 
                 <div className="space-y-3 text-sm text-slate-300">
                   <div className="flex justify-between">
@@ -686,349 +706,175 @@ export default function App() {
                   {calcExtras.admin && <div className="flex justify-between"><span>Painel Admin</span><span className="font-mono">+1.500 MZN</span></div>}
                   {calcExtras.payments && <div className="flex justify-between"><span>Pagamentos</span><span className="font-mono">+2.000 MZN</span></div>}
                   {calcExtras.branding && <div className="flex justify-between"><span>Identidade Visual</span><span className="font-mono">+1.500 MZN</span></div>}
-                  <div className="flex justify-between pt-2 border-t border-white/10"><span>Hospedagem & Domínio (1 Ano)</span><span className="font-mono text-emerald-400 font-bold">Incluído</span></div>
+                  <div className="flex justify-between pt-2 border-t border-white/[0.08]">
+                    <span>Hospedagem & Domínio (1 Ano)</span>
+                    <span className="font-mono text-emerald-400 font-bold">Incluído</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-white/10 space-y-6">
+              <div className="space-y-6 pt-6 border-t border-white/[0.08]">
                 <div>
-                  <div className="text-xs text-slate-300 font-medium">Investimento Estimado</div>
-                  <div className="text-4xl lg:text-5xl font-black text-white tabular-nums tracking-tight mt-1.5">
+                  <div className="text-xs text-slate-400 font-medium">Total Estimado</div>
+                  <div className="text-4xl font-black text-white tabular-nums tracking-tight mt-1">
                     {calculateTotal().toLocaleString()} MZN
                   </div>
                 </div>
 
-                <button 
+                <motion.button 
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={handleCalculatorWhatsApp}
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl font-bold shadow-2xl shadow-emerald-600/40 transition-all hover:scale-[1.02] flex items-center justify-center gap-2 text-base disabled:opacity-50"
+                  className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl font-bold transition-all shadow-xl flex items-center justify-center gap-2 text-sm disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                   ) : (
                     <>
                       <MessageCircle className="w-5 h-5 fill-white" />
-                      <span>Enviar Orçamento via WhatsApp</span>
+                      <span>Avançar com este Orçamento</span>
                     </>
                   )}
-                </button>
+                </motion.button>
               </div>
-
             </div>
 
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* PRICING CARDS SECTION */}
-      <section id="precos" className="py-28 bg-[#0a1428]/80 backdrop-blur-xl border-y border-slate-800">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-            <div className="text-blue-400 text-xs font-bold uppercase tracking-widest">Planos Transparentes</div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-              Pacotes Populares para o seu Negócio
-            </h2>
-            <p className="text-slate-400 text-base">
-              Sem taxas ocultas. Pagamento flexível e suporte técnico dedicado em Moçambique.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            
-            <div className="bg-slate-900/80 backdrop-blur-2xl rounded-3xl p-8 border border-slate-800 shadow-2xl flex flex-col justify-between relative group hover:border-slate-700 transition-all hover:-translate-y-1">
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">Essencial</div>
-                <h3 className="text-2xl font-bold text-white mb-2">Essencial</h3>
-                <p className="text-slate-400 text-sm mb-6">Ideal para novos negócios e profissionais independentes.</p>
-                <div className="text-3xl font-black text-white mb-8 tabular-nums">
-                  3.500 <span className="text-sm font-semibold text-slate-400">MZN</span>
-                </div>
-                
-                <ul className="space-y-4 text-sm text-slate-300 mb-8">
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Site Institucional (até 5 páginas)</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Design 100% Responsivo (Telemóvel/PC)</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Botão de WhatsApp Direto</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Hospedagem & Domínio (.co.mz) por 1 ano</span>
-                  </li>
-                </ul>
-              </div>
-
-              <a 
-                href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20quero%20contratar%20o%20plano%20Essencial%20(3.500%20MZN)."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-2xl font-semibold text-center transition-colors text-sm border border-slate-700 shadow-lg"
-              >
-                Contratar Plano Essencial
-              </a>
-            </div>
-
-            <div className="bg-[#0f1f3d]/90 backdrop-blur-2xl text-white rounded-3xl p-8 border-2 border-blue-500 shadow-2xl flex flex-col justify-between relative group scale-105 z-10 hover:-translate-y-1 transition-all">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg">
-                Mais Popular
-              </div>
-
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-blue-300 mb-2">Profissional</div>
-                <h3 className="text-2xl font-bold text-white mb-2">Profissional & Lojas</h3>
-                <p className="text-slate-300 text-sm mb-6">Para empresas que querem vender e captar muitos clientes.</p>
-                <div className="text-3xl font-black text-white mb-8 tabular-nums">
-                  6.500 <span className="text-sm font-semibold text-blue-300">MZN</span>
-                </div>
-                
-                <ul className="space-y-4 text-sm text-slate-200 mb-8">
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Loja Online / Site Completo</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Painel Administrativo para Gestão</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Otimização SEO para Google</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Integração de Pagamentos & WhatsApp</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>E-mails profissionais ilimitados</span>
-                  </li>
-                </ul>
-              </div>
-
-              <a 
-                href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20quero%20contratar%20o%20plano%20Profissional%20(6.500%20MZN)."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl font-bold text-center transition-colors text-sm shadow-xl shadow-blue-600/40"
-              >
-                Contratar Plano Profissional
-              </a>
-            </div>
-
-            <div className="bg-slate-900/80 backdrop-blur-2xl rounded-3xl p-8 border border-slate-800 shadow-2xl flex flex-col justify-between relative group hover:border-slate-700 transition-all hover:-translate-y-1">
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">Personalizado</div>
-                <h3 className="text-2xl font-bold text-white mb-2">Sob Medida</h3>
-                <p className="text-slate-400 text-sm mb-6">Para portais complexos, aplicativos web e grandes empresas.</p>
-                <div className="text-3xl font-black text-white mb-8 tabular-nums">
-                  Sob Consulta
-                </div>
-                
-                <ul className="space-y-4 text-sm text-slate-300 mb-8">
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Arquitetura de Software Customizada</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Integrações com APIs de Terceiros</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Gestão de Tráfego & Marketing Digital</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Suporte Prioritário 24/7</span>
-                  </li>
-                </ul>
-              </div>
-
-              <a 
-                href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20gostaria%20de%20um%20orçamento%20personalizado%20sob%20medida."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-2xl font-semibold text-center transition-colors text-sm border border-slate-700 shadow-lg"
-              >
-                Falar com Especialista
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS SECTION */}
-      <section className="py-28 max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-          <div className="text-blue-400 text-xs font-bold uppercase tracking-widest">Prova Social Verificada</div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-            O que dizem os nossos clientes
+      {/* FAQ SECTION */}
+      <section id="faq" className="py-28 max-w-5xl mx-auto px-6">
+        <motion.div 
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-xl mx-auto mb-20 space-y-3"
+        >
+          <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">Esclarecimentos</span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Perguntas Frequentes
           </h2>
-          <p className="text-slate-400 text-base">
-            Avaliações reais de empresas e empreendedores que transformaram a sua presença digital com a Platform Digital.
-          </p>
-        </div>
+          <p className="text-slate-400 text-sm">Tudo o que precisa de saber antes de iniciar o seu projeto.</p>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          
-          <div className="bg-slate-900/60 backdrop-blur-2xl border border-slate-800 p-8 rounded-3xl shadow-2xl flex flex-col justify-between hover:border-slate-700 transition-all hover:-translate-y-1">
-            <div className="space-y-4">
-              <div className="flex gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400" />)}
-              </div>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                "O nosso site institucional ficou espetacular e a entrega foi super rápida. Em menos de 2 semanas já estávamos a receber clientes diretamente pelo WhatsApp em Maputo."
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-inner">
-                  AV
-                </div>
-                <div>
-                  <div className="font-bold text-white text-sm">António Valente</div>
-                  <div className="text-xs text-slate-400">Diretor, Archer & Vale</div>
-                </div>
-              </div>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md font-semibold">Verificado</span>
-            </div>
-          </div>
-
-          <div className="bg-slate-900/60 backdrop-blur-2xl border border-slate-800 p-8 rounded-3xl shadow-2xl flex flex-col justify-between hover:border-slate-700 transition-all hover:-translate-y-1">
-            <div className="space-y-4">
-              <div className="flex gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400" />)}
-              </div>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                "A nossa loja online triplicou as vendas no primeiro mês. O suporte da equipa da Platform Digital é excecional e sempre disponíveis para ajudar."
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-inner">
-                  MS
-                </div>
-                <div>
-                  <div className="font-bold text-white text-sm">Marta Sitoe</div>
-                  <div className="text-xs text-slate-400">Fundadora, Maison Selène</div>
-                </div>
-              </div>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md font-semibold">Verificado</span>
-            </div>
-          </div>
-
-          <div className="bg-slate-900/60 backdrop-blur-2xl border border-slate-800 p-8 rounded-3xl shadow-2xl flex flex-col justify-between hover:border-slate-700 transition-all hover:-translate-y-1">
-            <div className="space-y-4">
-              <div className="flex gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-400" />)}
-              </div>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                "Profissionalismo de alto nível. O site ficou moderno, carrega instantaneamente no telemóvel e ajudou-nos a expandir para todo o país."
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-inner">
-                  JN
-                </div>
-                <div>
-                  <div className="font-bold text-white text-sm">Jorge Nhantumbo</div>
-                  <div className="text-xs text-slate-400">Gerente, MozAgro</div>
-                </div>
-              </div>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md font-semibold">Verificado</span>
-            </div>
-          </div>
-
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => {
+            const isOpen = openFaq === idx;
+            return (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="rounded-2xl bg-white/[0.02] border border-white/[0.06] overflow-hidden transition-all shadow-xl"
+              >
+                <button
+                  onClick={() => setOpenFaq(isOpen ? null : idx)}
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
+                >
+                  <span className="font-bold text-white text-base">{faq.q}</span>
+                  <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isOpen && (
+                  <motion.div 
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="px-6 pb-6 text-sm text-slate-400 leading-relaxed border-t border-white/[0.04] pt-4"
+                  >
+                    {faq.a}
+                  </motion.div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
       {/* CONTACT & REGIONAL MANAGERS SECTION */}
-      <section id="contacto" className="py-28 bg-[#0a1428]/80 backdrop-blur-xl border-t border-slate-800">
+      <section id="contacto" className="py-28 bg-[#050b14] border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            <div className="lg:col-span-5 space-y-6">
-              <div className="text-blue-400 text-xs font-bold uppercase tracking-widest">Fale Connosco · Cobertura Nacional</div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" style={{ textWrap: 'balance' }}>
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-5 space-y-6"
+            >
+              <span className="text-xs font-semibold uppercase tracking-widest text-blue-400">Atendimento Nacional</span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 Gestores Regionais em Moçambique
               </h2>
               <p className="text-slate-400 text-base leading-relaxed">
-                Para garantir um atendimento ágil em todo o país, conte com os nossos gestores especializados por região.
+                Contacte diretamente o gestor responsável pela sua região para um atendimento rápido e personalizado.
               </p>
 
               <div className="space-y-4 pt-2">
-                <div className="p-6 rounded-2xl bg-slate-900/80 backdrop-blur-2xl border border-blue-500/40 shadow-xl space-y-3.5 hover:border-blue-500 transition-all">
+                <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/[0.08] space-y-3 shadow-xl">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-bold text-blue-400 uppercase tracking-wider">Gestor Principal</div>
+                      <div className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">Gestor Principal</div>
                       <h4 className="text-lg font-bold text-white">Sidiq Amido</h4>
                     </div>
-                    <span className="text-xs bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full font-semibold">Beira (Centro & Norte)</span>
+                    <span className="text-xs bg-blue-500/10 text-blue-300 px-3 py-1 rounded-full font-medium">Beira (Centro & Norte)</span>
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">Coordenação geral das operações, desenvolvimento e atendimento para as províncias do centro e norte.</p>
                   <a 
-                    href="https://wa.me/258877693240?text=Olá%20Sidiq%20Amido,%20gostaria%20de%20falar%20sobre%20um%20projeto%20com%20a%20Platform%20Digital."
+                    href="https://wa.me/258877693240?text=Olá%20Sidiq%20Amido,%20gostaria%20de%20falar%20sobre%20um%20projeto."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors pt-1"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors pt-2"
                   >
                     <MessageCircle className="w-4 h-4 fill-current" />
                     <span>WhatsApp: +258 87 769 3240</span>
                   </a>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-slate-900/80 backdrop-blur-2xl border border-slate-800 hover:border-slate-700 transition-all space-y-3.5 shadow-xl">
+                <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/[0.08] space-y-3 shadow-xl">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-bold text-cyan-400 uppercase tracking-wider">Gestor Regional</div>
+                      <div className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">Gestor Regional</div>
                       <h4 className="text-lg font-bold text-white">Ribeiro Seguro</h4>
                     </div>
-                    <span className="text-xs bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full font-semibold">Maputo / Matola (Sul)</span>
+                    <span className="text-xs bg-cyan-500/10 text-cyan-300 px-3 py-1 rounded-full font-medium">Maputo / Matola (Sul)</span>
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">Atendimento comercial, suporte e coordenação de projetos para a região sul de Moçambique.</p>
                   <a 
-                    href="https://wa.me/258848726916?text=Olá%20Ribeiro%20Seguro,%20gostaria%20de%20falar%20sobre%20um%20projeto%20com%20a%20Platform%20Digital."
+                    href="https://wa.me/258848726916?text=Olá%20Ribeiro%20Seguro,%20gostaria%20de%20falar%20sobre%20um%20projeto."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors pt-1"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors pt-2"
                   >
                     <MessageCircle className="w-4 h-4 fill-current" />
                     <span>WhatsApp: +258 84 872 6916</span>
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-7 bg-slate-900/80 backdrop-blur-2xl p-8 lg:p-12 rounded-3xl border border-slate-800 shadow-2xl">
-              <h3 className="text-2xl font-bold text-white mb-2">Envie os Detalhes do Seu Projeto</h3>
-              <p className="text-slate-400 text-xs mb-8">Preencha apenas os dados necessários para iniciarmos o seu atendimento.</p>
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-7 bg-white/[0.02] p-8 lg:p-12 rounded-3xl border border-white/[0.08] shadow-2xl"
+            >
+              <h3 className="text-xl font-bold text-white mb-2">Formulário de Briefing</h3>
+              <p className="text-slate-400 text-xs mb-8">Preencha os dados necessários para iniciarmos o seu atendimento.</p>
 
               {formSubmitted ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-inner">
+                  <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h4 className="text-xl font-bold text-white">Mensagem Enviada com Sucesso!</h4>
                   <p className="text-slate-400 text-sm max-w-md mx-auto">
                     O WhatsApp foi aberto com os seus dados. Um dos nossos gestores regionais responderá em breve.
                   </p>
-                  <a 
-                    href="https://wa.me/258877693240" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl text-sm shadow-lg"
-                  >
-                    <MessageCircle className="w-4 h-4 fill-white" />
-                    Abrir WhatsApp Novamente
-                  </a>
                 </div>
               ) : (
                 <form onSubmit={handleBriefingSubmit} className="space-y-5">
@@ -1041,7 +887,7 @@ export default function App() {
                         placeholder="Ex: Carlos Machel"
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
+                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/[0.08] text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
                       />
                     </div>
                     <div>
@@ -1052,21 +898,21 @@ export default function App() {
                         placeholder="+258 84 123 4567"
                         value={formData.phone}
                         onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
+                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/[0.08] text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
                       />
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Nome do Negócio / Empresa *</label>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Nome do Negócio *</label>
                       <input 
                         type="text" 
                         required
                         placeholder="Ex: Consultoria MZ"
                         value={formData.businessType}
                         onChange={(e) => setFormData({...formData, businessType: e.target.value})}
-                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
+                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/[0.08] text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
                       />
                     </div>
                     <div>
@@ -1074,7 +920,7 @@ export default function App() {
                       <select 
                         value={formData.projectType}
                         onChange={(e) => setFormData({...formData, projectType: e.target.value})}
-                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
+                        className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/[0.08] text-white focus:outline-none focus:border-blue-500 text-sm shadow-inner"
                       >
                         <option value="institucional" className="bg-slate-900">Site Institucional (3.500 MZN)</option>
                         <option value="ecommerce" className="bg-slate-900">Loja Online (7.500 MZN)</option>
@@ -1091,26 +937,16 @@ export default function App() {
                       placeholder="Descreva brevemente o que pretende..."
                       value={formData.message}
                       onChange={(e) => setFormData({...formData, message: e.target.value})}
-                      className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-white focus:outline-none focus:border-blue-500 text-sm resize-none shadow-inner"
+                      className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/[0.08] text-white focus:outline-none focus:border-blue-500 text-sm resize-none shadow-inner"
                     ></textarea>
                   </div>
 
-                  <div className="flex items-start gap-3 pt-1">
-                    <input 
-                      type="checkbox" 
-                      required 
-                      id="lgpd" 
-                      className="mt-1 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-700 bg-slate-950" 
-                    />
-                    <label htmlFor="lgpd" className="text-xs text-slate-400">
-                      Concordo com a <button type="button" onClick={() => setLegalModal('privacy')} className="text-blue-400 underline">Política de Privacidade</button> e o tratamento dos meus dados estritamente necessários para o atendimento.
-                    </label>
-                  </div>
-
-                  <button 
+                  <motion.button 
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition-all shadow-xl shadow-emerald-600/30 hover:scale-[1.02] flex items-center justify-center gap-2 text-base disabled:opacity-50"
+                    className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition-all shadow-xl flex items-center justify-center gap-2 text-sm disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -1120,22 +956,22 @@ export default function App() {
                         <span>Enviar Pedido pelo WhatsApp</span>
                       </>
                     )}
-                  </button>
+                  </motion.button>
                 </form>
               )}
-            </div>
+            </motion.div>
 
           </div>
         </div>
       </section>
 
-      {/* PROFESSIONAL FOOTER WITH GLASSMORPHISM & NEGATIVE SPACE */}
-      <footer className="bg-[#050b14] text-white py-20 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 lg:gap-16 mb-16">
+      {/* FOOTER */}
+      <footer className="bg-[#02050b] text-white py-16 border-t border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
           
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-md flex items-center justify-center p-0.5">
+              <div className="w-9 h-9 rounded-xl overflow-hidden bg-white shadow-md flex items-center justify-center p-0.5">
                 <img 
                   src="/assets/aistudio/WhatsApp_Image_2026-12-20_at_16.01.58_9c143664.jpeg" 
                   alt="Platform Digital Logo" 
@@ -1144,107 +980,71 @@ export default function App() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-base leading-tight">Ponto Digital</span>
-                <span className="text-[9px] text-cyan-400 font-semibold uppercase tracking-wider">Platform Digital</span>
+                <span className="font-extrabold text-sm leading-tight">Ponto Digital</span>
+                <span className="text-[8px] text-cyan-400 font-semibold uppercase tracking-wider">Platform Digital</span>
               </div>
             </div>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Criação de sites profissionais, lojas online e plataformas digitais de alto impacto em Moçambique.
+            <p className="text-slate-400 text-xs leading-relaxed">
+              Criação de sites profissionais e plataformas digitais em Moçambique.
             </p>
           </div>
 
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-wider mb-5 text-blue-400">Serviços</h4>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <h4 className="font-bold text-xs uppercase tracking-wider mb-4 text-slate-300">Serviços</h4>
+            <ul className="space-y-2 text-xs text-slate-400">
               <li><a href="#servicos" className="hover:text-white transition-colors">Sites Institucionais</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">Lojas Online (E-commerce)</a></li>
+              <li><a href="#servicos" className="hover:text-white transition-colors">Lojas Online</a></li>
               <li><a href="#servicos" className="hover:text-white transition-colors">Landing Pages</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">SEO & Otimização</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-wider mb-5 text-blue-400">Legal & Privacidade</h4>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li><button onClick={() => setLegalModal('privacy')} className="hover:text-white transition-colors text-left">Política de Privacidade</button></li>
-              <li><button onClick={() => setLegalModal('terms')} className="hover:text-white transition-colors text-left">Termos de Uso</button></li>
-              <li><button onClick={() => setLegalModal('cookies')} className="hover:text-white transition-colors text-left">Política de Cookies</button></li>
+            <h4 className="font-bold text-xs uppercase tracking-wider mb-4 text-slate-300">Legal</h4>
+            <ul className="space-y-2 text-xs text-slate-400">
+              <li><button onClick={() => setLegalModal('privacy')} className="hover:text-white transition-colors">Política de Privacidade</button></li>
+              <li><button onClick={() => setLegalModal('terms')} className="hover:text-white transition-colors">Termos de Uso</button></li>
+              <li><button onClick={() => setLegalModal('cookies')} className="hover:text-white transition-colors">Política de Cookies</button></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-wider mb-5 text-blue-400">Gestores Regionais</h4>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-emerald-400" />
-                <span>Sidiq Amido (Beira / Centro-Norte)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-emerald-400" />
-                <span>Ribeiro Seguro (Maputo / Sul: 84 872 6916)</span>
-              </li>
-              <li className="text-xs text-slate-500 pt-2">
-                NIF: 400123982 · Moçambique
-              </li>
+            <h4 className="font-bold text-xs uppercase tracking-wider mb-4 text-slate-300">Moçambique</h4>
+            <ul className="space-y-2 text-xs text-slate-400">
+              <li>Maputo & Matola · Beira</li>
+              <li>NIF: 400123982</li>
+              <li className="text-emerald-400 font-medium">+258 87 769 3240</li>
             </ul>
           </div>
 
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <div>© {new Date().getFullYear()} Platform Digital (Ponto Digital). Todos os direitos reservados.</div>
+        <div className="max-w-7xl mx-auto px-6 pt-8 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <div>© {new Date().getFullYear()} Platform Digital. Todos os direitos reservados.</div>
           <div className="flex gap-6">
             <button onClick={() => setLegalModal('privacy')} className="hover:text-slate-400 transition-colors">Privacidade</button>
             <button onClick={() => setLegalModal('terms')} className="hover:text-slate-400 transition-colors">Termos</button>
-            <button onClick={() => setLegalModal('cookies')} className="hover:text-slate-400 transition-colors">Cookies</button>
           </div>
         </div>
       </footer>
 
       {/* FLOATING WHATSAPP BUTTON */}
-      <a 
+      <motion.a 
+        whileHover={{ scale: 1.15 }}
+        whileTap={{ scale: 0.9 }}
         href="https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20gostaria%20de%20falar%20sobre%20um%20site."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp"
-        className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 animate-bounce duration-1000"
+        className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl flex items-center justify-center animate-bounce duration-1000"
       >
         <MessageCircle className="w-7 h-7 fill-white" />
-      </a>
-
-      {/* COOKIE CONSENT BANNER */}
-      {cookieConsent === 'pending' && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-2xl border-t border-slate-800 p-4 sm:p-6 shadow-2xl">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-slate-300 text-xs sm:text-sm">
-              <Cookie className="w-5 h-5 text-blue-400 shrink-0" />
-              <span>
-                Utilizamos cookies e tecnologias semelhantes para otimizar a sua experiência. Ao continuar a navegar, concorda com a nossa <button onClick={() => setLegalModal('cookies')} className="text-blue-400 underline">Política de Cookies</button>.
-              </span>
-            </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <button 
-                onClick={() => setCookieConsent('declined')}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition-colors border border-slate-700"
-              >
-                Recusar
-              </button>
-              <button 
-                onClick={() => setCookieConsent('accepted')}
-                className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-lg transition-colors"
-              >
-                Aceitar Todos
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      </motion.a>
 
       {/* LEGAL MODALS */}
       {legalModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-800 p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div className="bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-white/[0.08] p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <div className="flex items-center gap-2 text-white font-bold text-lg">
                 <FileText className="w-5 h-5 text-blue-400" />
                 <span>
@@ -1261,37 +1061,27 @@ export default function App() {
             <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
               {legalModal === 'privacy' && (
                 <>
-                  <p>A <strong>Platform Digital (Ponto Digital)</strong> respeita a sua privacidade e cumpre rigorosamente as normativas de proteção de dados e LGPD.</p>
+                  <p>A <strong>Platform Digital (Ponto Digital)</strong> respeita a sua privacidade e cumpre rigorosamente as normativas de proteção de dados.</p>
                   <h4 className="font-bold text-white mt-4">1. Recolha de Dados</h4>
-                  <p>Recolhemos apenas os dados estritamente necessários para o atendimento comercial (Nome, Telefone/WhatsApp e detalhes do projeto) submetidos voluntariamente nos nossos formulários.</p>
-                  <h4 className="font-bold text-white mt-4">2. Utilização dos Dados</h4>
-                  <p>Os seus dados são utilizados exclusivamente pelos nossos gestores regionais (Sidiq Amido e Ribeiro Seguro) para responder aos seus pedidos de orçamento e suporte técnico.</p>
+                  <p>Recolhemos apenas os dados estritamente necessários para o atendimento comercial submetidos voluntariamente nos nossos formulários.</p>
                 </>
               )}
               {legalModal === 'terms' && (
                 <>
-                  <p>Estes <strong>Termos de Uso</strong> regulam a utilização dos serviços de criação de sites, lojas online e landing pages prestados pela Platform Digital em Moçambique.</p>
-                  <h4 className="font-bold text-white mt-4">1. Prazos e Execução</h4>
-                  <p>Os projetos são iniciados após a confirmação do pagamento e entrega do briefing por parte do cliente, com prazos estipulados conforme cada plano escolhido.</p>
-                  <h4 className="font-bold text-white mt-4">2. Garantia e Suporte</h4>
-                  <p>Todos os sites incluem alojamento e domínio pelo período de 1 ano, além de suporte técnico dedicado.</p>
+                  <p>Estes <strong>Termos de Uso</strong> regulam a utilização dos serviços de criação de sites prestados pela Platform Digital em Moçambique.</p>
                 </>
               )}
               {legalModal === 'cookies' && (
                 <>
-                  <p>Esta <strong>Política de Cookies</strong> explica como a Platform Digital utiliza cookies e tecnologias similares para reconhecê-lo quando visita o nosso site.</p>
-                  <h4 className="font-bold text-white mt-4">1. O que são Cookies?</h4>
-                  <p>Cookies são pequenos ficheiros de texto armazenados no seu dispositivo para garantir o funcionamento correto do site e analisar a performance.</p>
-                  <h4 className="font-bold text-white mt-4">2. Gestão de Cookies</h4>
-                  <p>Pode aceitar ou recusar cookies através do banner de consentimento ou das definições do seu navegador.</p>
+                  <p>Esta <strong>Política de Cookies</strong> explica como utilizamos cookies para garantir o funcionamento correto do site.</p>
                 </>
               )}
             </div>
 
-            <div className="pt-4 border-t border-slate-800 flex justify-end">
+            <div className="pt-4 border-t border-white/[0.08] flex justify-end">
               <button 
                 onClick={() => setLegalModal(null)}
-                className="px-6 py-2.5 bg-blue-600 text-white font-semibold rounded-xl text-sm"
+                className="px-6 py-2 bg-white text-slate-950 font-semibold rounded-xl text-sm"
               >
                 Fechar
               </button>
@@ -1303,7 +1093,7 @@ export default function App() {
       {/* PROJECT DETAILS MODAL */}
       {selectedProject && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 border border-slate-800">
+          <div className="bg-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-white/[0.08]">
             <div className="relative aspect-video bg-slate-950">
               <img 
                 src={selectedProject.image} 
@@ -1313,7 +1103,7 @@ export default function App() {
               />
               <button 
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 bg-slate-900/80 hover:bg-slate-900 text-white p-2 rounded-full transition-colors border border-slate-700"
+                className="absolute top-4 right-4 bg-slate-900/80 hover:bg-slate-900 text-white p-2 rounded-full transition-colors border border-white/20"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1326,35 +1116,27 @@ export default function App() {
                 <p className="text-slate-400 text-sm mt-2">{selectedProject.description}</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center gap-3">
-                <TrendingUp className="w-5 h-5 text-blue-400 shrink-0" />
+              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center gap-3">
+                <TrendingUp className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
-                  <div className="text-xs text-blue-400 font-semibold uppercase">Resultado Comprovado</div>
+                  <div className="text-xs text-slate-400 uppercase">Resultado Comprovado</div>
                   <div className="text-base font-bold text-white">{selectedProject.results}</div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-2">
-                {selectedProject.tags.map((tag: string, idx: number) => (
-                  <span key={idx} className="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-lg font-medium">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex gap-4 pt-4 border-t border-slate-800">
+              <div className="flex gap-4 pt-4 border-t border-white/[0.08]">
                 <a 
                   href={`https://wa.me/258877693240?text=Olá%20Platform%20Digital,%20vi%20o%20projeto%20${encodeURIComponent(selectedProject.title)}%20e%20gostaria%20de%20um%20site%20semelhante.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-center text-sm shadow-lg flex items-center justify-center gap-2"
+                  className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-center text-sm flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Quero um Site Semelhante</span>
                 </a>
                 <button 
                   onClick={() => setSelectedProject(null)}
-                  className="px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold text-sm transition-colors border border-slate-700"
+                  className="px-6 py-3 bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 rounded-xl font-semibold text-sm transition-colors"
                 >
                   Fechar
                 </button>
